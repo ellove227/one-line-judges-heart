@@ -1,7 +1,9 @@
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const line = readFileSync(join(here, "line.txt"), "utf8").trimEnd();
+const base = new URL(".", import.meta.url).pathname;
+const line = readFileSync(join(base, "line.txt"), "utf8").replace(/\s+$/, "");
+const out = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(out, { recursive: true });
+writeFileSync(join(out, "entry.txt"), line + "\n");
 console.log(line);
