@@ -1,1 +1,2 @@
-console.log("She still cooks his recipe exactly as he wrote it — too much salt, the steps out of order — because fixing it would mean admitting the cook is gone.");
+import { readFileSync } from "node:fs";
+console.log(readFileSync(new URL("./line.txt", import.meta.url), "utf8").trim());
